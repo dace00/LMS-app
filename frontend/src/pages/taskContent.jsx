@@ -211,7 +211,7 @@ return (
                             </div>
 
                             <div>
-                                <label className="block text-xs uppercase tracking-wider text-gray-400 font-semibold mb-1">
+                                <label className="block text-xs uppercase tracking-wider text-left text-gray-400 font-semibold mb-1">
                                     Attach Files
                                 </label>
 
@@ -267,7 +267,7 @@ return (
                                 Submission Successful
                             </h3>
 
-                            <p className="text-xs text-gray-400">
+                            <p className="text-xs font-bold text-gray-400">
                                 Your recorded submission info:
                             </p>
                         </div>
@@ -283,7 +283,7 @@ return (
                                         <strong className="text-gray-400">Description:</strong> {submitRes.submission_text || "No text provided."}
                                     </p>
 
-                                    <div className="pt-2 border-t border-gray-800">
+                                    <div className="pt-2 mt-3 border-t border-gray-800">
                                         <strong className="text-xs uppercase tracking-wider text-gray-400 font-semibold block mb-2">
                                             Your Attached Files:
                                         </strong>

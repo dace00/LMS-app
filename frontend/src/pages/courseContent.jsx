@@ -44,7 +44,7 @@ function CourseContent() {
                     <p className="text-gray-400 text-sm leading-relaxed">{course.description}</p>
                 </div>
 
-                <div className="feature-card grid grid-cols-[auto] gap-2 place-items-center">
+                <div className="feature-card grid grid-cols-[auto] w-fit gap-2 place-items-center justify-self-center">
                     <h2 className="course-title">
                         Course Materials
                     </h2>
@@ -94,16 +94,16 @@ function CourseContent() {
                     {tasks.length === 0 ? (
                         <p className="text-gray-500 italic">No tasks available.</p>
                     ) : (
-                        <ul className="flex flex-wrap gap-2 place-items-center">
+                        <ul className="grid grid-cols-2 gap-2">
                             {tasks.map((task) => (
                                 <li
                                     key={task.id}
-                                    className="bg-zinc-900/60 border border-gray-800  rounded-xl p-4 shadow-md flex flex-col justify-between transition-all hover:border-gray-700"
+                                    className="bg-zinc-900/60 border border-gray-800 rounded-xl p-4 shadow-md flex flex-col justify-between transition-all hover:border-gray-700 [&:nth-child(odd):last-child]:col-span-2 [&:nth-child(odd):last-child]:w-1/2 [&:nth-child(odd):last-child]:justify-self-center"
                                 >
                                     <div>
                                         <Link
                                             to={`./task/${task.id}`}
-                                            className="text-md font-medium text-white hover:text-emerald-400 transition-colors block "
+                                            className="text-md font-medium text-white hover:text-emerald-400 transition-colors block"
                                         >
                                             {task.title}
                                         </Link>
