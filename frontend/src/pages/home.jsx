@@ -89,7 +89,7 @@ function Home() {
                                     <h3 className="text-emerald-400 font-semibold text-lg pb-2 border-b border-emerald-400 w-full">Student features</h3>
                                     <ul className="flex flex-col gap-2 inner-div rounded-xl p-3">
                                         <li className="border border-transparent border-b-gray-700 py-2">View courses and their content</li>
-                                        <li className="border border-transparent border-gray-700 py-2">View tasks and its content</li>
+                                        <li className="border border-transparent border-b-gray-700 py-2">View tasks and its content</li>
                                         <li>Add and modify submissions for tasks before they're graded</li>
                                     </ul>
                                 </div>

@@ -137,7 +137,7 @@ function ModifyCourse() {
             setNewSectionTitle('');
             setSelectedSectionId('');
             setPendingFile([]);
-            setFileInputKey(k => k + 1); // clears the file input
+            setFileInputKey(k => k + 1); 
             setError('');
         } catch (err) {
             setError(err.message);

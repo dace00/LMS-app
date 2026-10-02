@@ -24,7 +24,6 @@ function Register() {
     const handleRegister = async (e) => {
         e.preventDefault();
         try {
-            // teachers don't have an index number, so it isn't sent for them
             const { index_number, ...teacherForms } = forms;
             const payload = forms.role === "teacher" ? teacherForms : forms;
 

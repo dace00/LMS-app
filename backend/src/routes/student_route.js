@@ -52,7 +52,6 @@ router.post('/student/courses', Verify, async (req, res) => {
 router.get('/student/courses/:id', Verify, async (req, res) => {
     const courseId = req.params.id;
     try {
-        // 1. Fetch course details
         const courseResult = await pool.query(
             'SELECT * FROM courses WHERE id = $1', [courseId]
         );

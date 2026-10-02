@@ -66,7 +66,7 @@ router.put('/tasks/:taskId/submit', Verify, uploadSubmit.array("subm-files"), as
     const { descSubmit, grade } = req.body;
     const userId = req.userId;
 
-    // Check if new files were uploaded; if so, map their paths and names
+   
     const filePaths = req.files && req.files.length > 0
         ? req.files.map(file => `/submitUploads/${file.filename}`)
         : null;
@@ -76,7 +76,6 @@ router.put('/tasks/:taskId/submit', Verify, uploadSubmit.array("subm-files"), as
         : null;
 
     try {
-        // First, check if a submission already exists for this user and task
         const existingSub = await pool.query(
             'SELECT * FROM submissions WHERE task_id = $1 AND student_id = $2',
             [taskId, userId]
@@ -85,8 +84,6 @@ router.put('/tasks/:taskId/submit', Verify, uploadSubmit.array("subm-files"), as
         if (existingSub.rows.length === 0) {
             return res.status(404).json({ error: "No existing submission found to update." });
         }
-
-        // If new files were provided, update text AND files. If no new files were uploaded, keep the old files intact.
         let updateQuery;
         let queryParams;
 

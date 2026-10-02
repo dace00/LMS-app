@@ -33,7 +33,7 @@ const storage = multer.diskStorage({
 });
 
 const upload = multer({
-    storage: storage, // Use 'storage' instead of 'dest'
+    storage: storage, 
     limits: { fileSize: 10 * 1024 * 1024 },
     fileFilter: fileFilter
 });
@@ -148,7 +148,7 @@ router.post("/student/courses/:id/sections", Verify, upload.array('course-files'
     const instructorId = req.userId;
 
     try {
-        // make sure the course exists and belongs to this teacher
+       
         const course = await pool.query(
             'SELECT id FROM courses WHERE id = $1 AND instructor = $2',
             [id, instructorId]
@@ -160,14 +160,13 @@ router.post("/student/courses/:id/sections", Verify, upload.array('course-files'
         let section;
 
         if (section_title && section_title.trim()) {
-            // create a new section
+           
             const newSec = await pool.query(
                 'INSERT INTO sections (course_id, title) VALUES ($1, $2) RETURNING *',
                 [id, section_title.trim()]
             );
             section = newSec.rows[0];
         } else if (section_id) {
-            // use an existing section (must belong to this course)
             const existing = await pool.query(
                 'SELECT * FROM sections WHERE id = $1 AND course_id = $2',
                 [section_id, id]

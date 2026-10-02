@@ -50,7 +50,6 @@ function Profile() {
     };
 
     const handleCancel = () => {
-        // restore the saved values so discarded edits don't show up next time
         setFormData({
             first_name: user.first_name || '',
             last_name: user.last_name || '',

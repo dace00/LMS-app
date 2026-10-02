@@ -31,12 +31,17 @@ function Submissions() {
     const handleGrade = async (subId, id) => {
         let input, isValid = false;
         while (!isValid) {
-            input = prompt("Enter Grade:");
+            input = prompt("Enter a Grade:");
             if (input === null) return;
-            if (input.trim() !== "" && !isNaN(Number(input))) {
+            if (input.trim() !== "" && !isNaN(Number(input)) && Number(input) >=5 && Number(input) <= 10 ){
                 isValid = true;
             } else {
-                alert("Please enter a number!");
+                if (isNaN(Number(input))) {
+                    alert("Please enter a number!");
+                }
+                else {
+                    alert("Please enter a number between 5 and 10!")
+                }
             }
         }
 
@@ -54,8 +59,7 @@ function Submissions() {
             if (!res.ok) {
                 throw new Error(data.error || 'Failed to add grade');
             }
-
-            // match on the submission id (not the student id) so the right card moves to "Graded"
+            
             setSubmissions(prev =>
                 prev.map(sub => sub.id === id ? { ...sub, grade: Number(input) } : sub)
             );
@@ -73,8 +77,7 @@ function Submissions() {
 
     const ungradedSubmissions = submissions.filter(sub => sub.grade === null || sub.grade === undefined);
     const gradedSubmissions = submissions.filter(sub => sub.grade !== null && sub.grade !== undefined);
-
-    // One card layout shared by both lists, only the badge and button text differ
+    
     const renderSubmission = (sub, index, isGraded) => {
         const subId = sub.student_id || index;
         const fileUrls = sub.file_url || [];
