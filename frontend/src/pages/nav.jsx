@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import { Link, useNavigate, NavLink, useLocation } from "react-router-dom";
 import { useEffect, useState, useRef } from "react";
 
@@ -20,7 +21,7 @@ function Nav() {
         document.addEventListener("click", handleClickOutside);
 
         if (token) {
-            fetch(`http://localhost:3000/userName`, {
+            fetch(`${API_URL}/userName`, {
                 headers: {
                     "Authorization": `Bearer ${token}`
                 }

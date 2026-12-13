@@ -6,9 +6,18 @@ const router = require('./routes/student_route.js');
 require('dotenv').config();
 
 const app = express();
+// Render always sets RENDER=true
+const isProduction = process.env.NODE_ENV === 'production' || process.env.RENDER === 'true';
+
+// Allowed frontends: local dev plus FRONTEND_URL (comma-separated) from the environment
+const allowedOrigins = ['http://localhost:5173',
+    ...(process.env.FRONTEND_URL || '').split(',').map(o => o.trim().replace(/\/$/, '')).filter(Boolean)];
+
+// Render sits behind a proxy; needed so secure cookies work
+app.set('trust proxy', 1);
 
 app.use(cors({
-        origin: "http://localhost:5173",
+        origin: allowedOrigins,
     credentials: true
     }
 ));
@@ -19,7 +28,9 @@ app.use(session({
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
-        secure: false,
+        // Frontend and backend are on different domains in production, so the cookie must be cross-site
+        secure: isProduction,
+        sameSite: isProduction ? 'none' : 'lax',
         maxAge: 1000 * 60 * 60 * 24
     }
 }))

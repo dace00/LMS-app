@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from "react-router-dom";
 
@@ -9,7 +10,7 @@ function Submissions() {
     const navigate = useNavigate();
 
     useEffect(() => {
-        fetch(`http://localhost:3000/tasks/${taskId}/submit`, {
+        fetch(`${API_URL}/tasks/${taskId}/submit`, {
             headers: { "Authorization": `Bearer ${localStorage.getItem('token')}` }
         })
             .then(res => res.json())
@@ -46,7 +47,7 @@ function Submissions() {
         }
 
         try {
-            const res = await fetch(`http://localhost:3000/submissions/${subId}/grade`, {
+            const res = await fetch(`${API_URL}/submissions/${subId}/grade`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -73,7 +74,7 @@ function Submissions() {
         if (!window.confirm("Are you sure you want to delete this grade?")) return;
 
         try {
-            const res = await fetch(`http://localhost:3000/submissions/${id}/grade`, {
+            const res = await fetch(`${API_URL}/submissions/${id}/grade`, {
                 method: 'DELETE',
                 headers: {
                     'Authorization': `Bearer ${localStorage.getItem('token')}`
@@ -134,7 +135,7 @@ function Submissions() {
                             fileUrls.map((url, fileIndex) => (
                                 <li key={fileIndex} className="flex justify-between items-center gap-3 inner-inner-div p-2 rounded-xl border">
                                     <a
-                                        href={`http://localhost:3000${url}`}
+                                        href={`${API_URL}${url}`}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="flex-1 text-sm text-gray-300 hover:text-emerald-300 transition-colors"

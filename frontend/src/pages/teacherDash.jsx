@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import { Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 
@@ -24,7 +25,7 @@ function Teacher_dash() {
 
         const fetchDashboard = async () => {
             try {
-                const res = await fetch('http://localhost:3000/teacher-dashboard', {
+                const res = await fetch(`${API_URL}/teacher-dashboard`, {
                     headers: { 'authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -37,7 +38,7 @@ function Teacher_dash() {
 
         const getCourses = async () => {
             try {
-                const course = await fetch('http://localhost:3000/student/courses', {
+                const course = await fetch(`${API_URL}/student/courses`, {
                     headers: { 'authorization': `Bearer ${token}` }
                 });
                 const data = await course.json();
@@ -49,7 +50,7 @@ function Teacher_dash() {
 
         const getUngraded = async () => {
             try {
-                const res = await fetch('http://localhost:3000/teacher/ungraded', {
+                const res = await fetch(`${API_URL}/teacher/ungraded`, {
                     headers: { 'authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -89,7 +90,7 @@ function Teacher_dash() {
             file.forEach(fil => form.append("course-file", fil));
         }
         try {
-            const res = await fetch('http://localhost:3000/teacher-dashboard', {
+            const res = await fetch(`${API_URL}/teacher-dashboard`, {
                 method: 'POST',
                 body: form,
                 headers: { 'authorization': `Bearer ${token}` }
@@ -107,7 +108,7 @@ function Teacher_dash() {
         if (!window.confirm("Are you sure you want to delete this course?")) return;
 
         try {
-            const res = await fetch(`http://localhost:3000/course-removal`, {
+            const res = await fetch(`${API_URL}/course-removal`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

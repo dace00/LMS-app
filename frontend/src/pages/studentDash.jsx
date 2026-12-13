@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from "react-router-dom";
 
@@ -17,7 +18,7 @@ function Student_dash() {
             return;
         }
 
-        fetch("http://localhost:3000/student-dashboard", {
+        fetch(`${API_URL}/student-dashboard`, {
             headers: { 'authorization': `Bearer ${token}` }
         })
             .then(res => {
@@ -30,7 +31,7 @@ function Student_dash() {
                 setError("Unauthorized, please log in");
             });
 
-        fetch("http://localhost:3000/student/courses", {
+        fetch(`${API_URL}/student/courses`, {
             headers: { 'authorization': `Bearer ${token}` }
         })
             .then(res => {
@@ -44,7 +45,7 @@ function Student_dash() {
             })
             .catch(err => console.error(err));
 
-        fetch("http://localhost:3000/student/pending", {
+        fetch(`${API_URL}/student/pending`, {
             headers: { 'authorization': `Bearer ${token}` }
         })
             .then(res => {
@@ -73,7 +74,7 @@ function Student_dash() {
     const handleEnroll = (courseIdToEnroll) => {
         const token = localStorage.getItem('token');
 
-        fetch('http://localhost:3000/student/courses', {
+        fetch(`${API_URL}/student/courses`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -100,7 +101,7 @@ function Student_dash() {
 
         if (!window.confirm("Are you sure you want to unenroll from this course?")) return;
 
-        fetch(`http://localhost:3000/student/courses/${courseIdToUnenroll}`, {
+        fetch(`${API_URL}/student/courses/${courseIdToUnenroll}`, {
             method: 'DELETE',
             headers: { 'authorization': `Bearer ${token}` },
         })

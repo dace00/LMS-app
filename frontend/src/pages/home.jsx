@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -12,7 +13,7 @@ function Home() {
         if (token) {
             setIsLoggedIn(true);
 
-            fetch(`http://localhost:3000/userName`, {
+            fetch(`${API_URL}/userName`, {
                 headers: {
                     "Authorization": `Bearer ${token}`
                 }

@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import {useState, useEffect} from 'react';
 import {useNavigate, useParams, Link} from 'react-router-dom';
 
@@ -9,7 +10,7 @@ function CourseContent() {
     const {id} = useParams();
 
     useEffect(() => {
-        fetch(`http://localhost:3000/student/courses/${id}`, {
+        fetch(`${API_URL}/student/courses/${id}`, {
             headers: { "Authorization": `Bearer ${localStorage.getItem('token')}` }
         })
             .then(res => res.json())
@@ -72,7 +73,7 @@ function CourseContent() {
                                         {section.files.map((file) => (
                                             <li key={file.id}>
                                                 <a
-                                                    href={`http://localhost:3000${file.file_path}`}
+                                                    href={`${API_URL}${file.file_path}`}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                     className="inline-flex items-center justify-center text-sm text-gray-300 hover:text-emerald-300 transition-colors bg-gray-950/50 px-3 py-2 rounded-lg border border-gray-800/60 w-full hover:border-emerald-500/30"

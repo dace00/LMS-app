@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
@@ -14,7 +15,7 @@ function TaskContent() {
     useEffect(() => {
         const fetchTaskData = async () => {
             try {
-                const taskRes = await fetch(`http://localhost:3000/tasks/${taskId}`, {
+                const taskRes = await fetch(`${API_URL}/tasks/${taskId}`, {
     headers: { "Authorization": `Bearer ${localStorage.getItem('token')}` }
 });
 
@@ -26,7 +27,7 @@ if (taskData.error) {
     setTask(taskData);
 }
 
-const subRes = await fetch(`http://localhost:3000/tasks/${taskId}/submitRes`, {
+const subRes = await fetch(`${API_URL}/tasks/${taskId}/submitRes`, {
     headers: { "Authorization": `Bearer ${localStorage.getItem('token')}` }
 });
 
@@ -79,7 +80,7 @@ const handleRemoveFile = (id) => {
 
         try {
             const method = submitRes ? 'PUT' : 'POST';
-            const endpoint = `http://localhost:3000/tasks/${taskId}/submit`;
+            const endpoint = `${API_URL}/tasks/${taskId}/submit`;
 
             const response = await fetch(endpoint, {
                 method: method,
@@ -155,7 +156,7 @@ return (
                                         className="max-w-sm mx-auto my-3 mb-4 bg-gray-950/50 border border-gray-800 p-2 rounded-lg transition-all hover:border-emerald-500/30"
                                     >
                                         <a
-                                            href={`http://localhost:3000${path}`}
+                                            href={`${API_URL}${path}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="inline-flex items-center text-sm text-gray-300 hover:text-emerald-300 transition-colors"
@@ -300,7 +301,7 @@ return (
                                                         </p>
 
                                                         <a
-                                                            href={`http://localhost:3000${url}`}
+                                                            href={`${API_URL}${url}`}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
                                                             className="text-xs text-emerald-400 hover:text-emerald-300 transition-colors inline-flex items-center"

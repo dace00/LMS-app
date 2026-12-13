@@ -1,3 +1,4 @@
+import { API_URL } from './config';
 import './App.css';
 import {useState, useEffect} from 'react';
 import Login from './pages/login.jsx';
@@ -19,7 +20,7 @@ function App() {
   const [message, setMessage] = useState("");
   
   useEffect(() => {
-    fetch("http://localhost:3000")
+    fetch(`${API_URL}`)
         .then(res => res.json())
         .then(data => setMessage(data.message))
         .catch(err => console.log(err));

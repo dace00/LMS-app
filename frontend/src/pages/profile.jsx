@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import { useState, useEffect } from 'react';
 
 function Profile() {
@@ -13,7 +14,7 @@ function Profile() {
     });
 
     useEffect(() => {
-        fetch("http://localhost:3000/userName", {
+        fetch(`${API_URL}/userName`, {
             headers: { "Authorization": `Bearer ${localStorage.getItem('token')}` }
         })
             .then(res => res.json())
@@ -71,7 +72,7 @@ function Profile() {
         }
 
         try {
-            const res = await fetch("http://localhost:3000/update-profile", {
+            const res = await fetch(`${API_URL}/update-profile`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',

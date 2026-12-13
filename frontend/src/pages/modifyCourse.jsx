@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link} from "react-router-dom";
 
@@ -21,7 +22,7 @@ function ModifyCourse() {
     const navigate = useNavigate();
 
     useEffect(() => {
-        fetch(`http://localhost:3000/student/courses/${id}`, {
+        fetch(`${API_URL}/student/courses/${id}`, {
             headers: { "Authorization": `Bearer ${localStorage.getItem('token')}` }
         })
             .then(res => res.json())
@@ -71,7 +72,7 @@ function ModifyCourse() {
         }
 
         try {
-            const res = await fetch(`http://localhost:3000/student/courses/modify/${id}`, {
+            const res = await fetch(`${API_URL}/student/courses/modify/${id}`, {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${localStorage.getItem('token')}`
@@ -114,7 +115,7 @@ function ModifyCourse() {
         }
 
         try {
-            const res = await fetch(`http://localhost:3000/student/courses/${id}/sections`, {
+            const res = await fetch(`${API_URL}/student/courses/${id}/sections`, {
                 method: 'POST',
                 headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` },
                 body: formData
@@ -148,7 +149,7 @@ function ModifyCourse() {
         if (!editingSectionTitle.trim()) return;
 
         try {
-            const res = await fetch(`http://localhost:3000/teacher/sections/${sectionId}`, {
+            const res = await fetch(`${API_URL}/teacher/sections/${sectionId}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -174,7 +175,7 @@ function ModifyCourse() {
         if (!window.confirm("Are you sure you want to clear/delete this section? All files inside it may be affected.")) return;
 
         try {
-            const res = await fetch(`http://localhost:3000/teacher/sections/${sectionId}`, {
+            const res = await fetch(`${API_URL}/teacher/sections/${sectionId}`, {
                 method: 'DELETE',
                 headers: {
                     'Authorization': `Bearer ${localStorage.getItem('token')}`
@@ -208,7 +209,7 @@ function ModifyCourse() {
         }
 
         try {
-            const res = await fetch(`http://localhost:3000/courses/modify/${id}/tasks`, {
+            const res = await fetch(`${API_URL}/courses/modify/${id}/tasks`, {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${localStorage.getItem('token')}`
@@ -235,7 +236,7 @@ function ModifyCourse() {
         if (!window.confirm("Are you sure you want to delete this task?")) return;
 
         try {
-            const res = await fetch(`http://localhost:3000/tasks/${taskId}`, {
+            const res = await fetch(`${API_URL}/tasks/${taskId}`, {
                 method: 'DELETE',
                 headers: {
                     'Authorization': `Bearer ${localStorage.getItem('token')}`
@@ -257,7 +258,7 @@ function ModifyCourse() {
         if (!window.confirm("Are you sure you want to delete this file?")) return;
 
         try {
-            const res = await fetch(`http://localhost:3000/student/courses/files/${fileId}`, {
+            const res = await fetch(`${API_URL}/student/courses/files/${fileId}`, {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${localStorage.getItem('token')}`
@@ -375,7 +376,7 @@ function ModifyCourse() {
                                     ) : (
                                         section.files.map((file) => (
                                             <li key={file.id} className="flex justify-between items-center gap-3 inner-inner-div p-2 rounded-xl border ">
-                                                <a href={`http://localhost:3000${file.file_path}`} target="_blank" rel="noopener noreferrer" className="flex-1 text-sm text-gray-300 hover:text-emerald-300 transition-colors">
+                                                <a href={`${API_URL}${file.file_path}`} target="_blank" rel="noopener noreferrer" className="flex-1 text-sm text-gray-300 hover:text-emerald-300 transition-colors">
                                                     {file.name || 'Course Document'}
                                                 </a>
                                                 <button
