@@ -61,7 +61,7 @@ function Home() {
                             {name.role === 'teacher' ? (
                                 <>
                         <div className="bg-zinc-800/60 p-4 w-64  rounded-xl border border-zinc-700/50 shadow-lg flex flex-col items-center justify-center text-center gap-4 hover:border-emerald-500/30 hover:-translate-y-1 transition-all duration-200">
-                            <div className="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-2xl">
+                            <div className="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-2xl cursor-default">
                                 📖
                             </div>
                             <h3 className="text-emerald-400 font-semibold text-lg pb-2 border-b border-emerald-400 w-full">Teacher features</h3>
@@ -111,7 +111,7 @@ function Home() {
                         <div className="mb-6">
                             <h4 className="text-lg font-semibold text-emerald-400 mb-2">About this app</h4>
                             <p className="text-zinc-400 text-lg leading-relaxed">
-                                This LMS (Learning Management System) app is an all-in-one platform where students can view assignments, upload their work securely, and track grades in real time—while teachers manage tasks and review submissions in one place.
+                                This LMS (Learning Management System) app is an all-in-one platform where students can view assignments, upload their work securely, and track grades in real time—while teachers manage courses and review submissions in one place.
                             </p>
                         </div>
                         <div className="mt-5 mb-3">

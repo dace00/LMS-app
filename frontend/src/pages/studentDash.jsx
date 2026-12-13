@@ -95,7 +95,38 @@ function Student_dash() {
             });
     };
 
+    const handleUnenroll = (courseIdToUnenroll) => {
+        const token = localStorage.getItem('token');
+
+        if (!window.confirm("Are you sure you want to unenroll from this course?")) return;
+
+        fetch(`http://localhost:3000/student/courses/${courseIdToUnenroll}`, {
+            method: 'DELETE',
+            headers: { 'authorization': `Bearer ${token}` },
+        })
+            .then(res => {
+                if (!res.ok) throw new Error("Unenroll failed");
+                return res.json().catch(() => ({}));
+            })
+            .then(data => {
+                alert(data.message || "Unenrolled successfully!");
+                setEnrolledId(prev => prev.filter(id => id !== courseIdToUnenroll));
+            })
+            .catch(err => {
+                console.error("Error unenrolling:", err);
+                alert("Failed to unenroll. Please try again.");
+            });
+    };
+
     const unenrolledCourses = courses.filter(course => !enrolledId.includes(course.id));
+    const enrolledCourses = courses.filter(course => enrolledId.includes(course.id));
+
+    const enrolledTitles = enrolledCourses.map(course => course.title);
+    const visiblePendingTasks = pendingTasks.filter(task =>
+        task.course_id !== undefined
+            ? enrolledId.includes(task.course_id)
+            : enrolledTitles.includes(task.course_title)
+    );
 
     return (
         <div className="min-h-screen bg-zinc-900 p-8 max-w-7xl mx-auto w-full font-sans text-zinc-100 flex flex-col items-center">
@@ -139,31 +170,33 @@ function Student_dash() {
                 <div className="feature-card flex flex-col gap-4">
                     <h3 className="feature-title">Enrolled Courses</h3>
                     <div className="flex flex-col gap-2">
-                        {courses.map(course => {
-                            const isEnrolled = enrolledId.includes(course.id);
-                            return (
-                                <div key={course.id}>
-                                    {isEnrolled && (
-                                        <Link
-                                            to={`courses/${course.id}`}
-                                            className="block p-3 inner-div rounded-xl transition font-medium no-underline"
-                                        >
-                                            {course.title}
-                                        </Link>
-                                    )}
-                                </div>
-                            );
-                        })}
+                        {enrolledCourses.map(course => (
+                            <div key={course.id} className="flex justify-between items-center gap-2 inner-div rounded-xl">
+                                <Link
+                                    to={`courses/${course.id}`}
+                                    className="block flex-1 p-3 transition font-medium no-underline"
+                                >
+                                    {course.title}
+                                </Link>
+                                <button
+                                    onClick={() => handleUnenroll(course.id)}
+                                    className="mr-3 px-3 py-1.5 bg-red-500/20 hover:bg-red-500/30 text-red-400 border border-red-500/30 text-sm font-semibold rounded-lg
+                                    transition cursor-pointer"
+                                >
+                                    Unenroll
+                                </button>
+                            </div>
+                        ))}
                     </div>
                 </div>
 
                 <div className={`feature-card flex flex-col ${unenrolledCourses.length > 0 ? 'col-span-2 w-1/2' : 'w-md'} justify-self-center gap-4`}>
                     <h3 className="feature-title">Pending Assignments</h3>
-                    {pendingTasks.length === 0 ? (
+                    {visiblePendingTasks.length === 0 ? (
                         <p className="feature-desc">No pending tasks right now.</p>
                     ) : (
                         <ul className="flex flex-col gap-3 list-none p-0 m-0">
-                            {pendingTasks.map(task => (
+                            {visiblePendingTasks.map(task => (
                                 <li key={task.id} className="inner-div rounded-xl p-3 flex flex-col gap-1">
                                     <strong className="text-zinc-200">Title: {task.title}</strong>
                                     <p className="feature-desc m-0">Description: {task.description}</p>

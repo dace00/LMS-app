@@ -127,4 +127,25 @@ router.get('/student/pending', Verify, async (req, res) => {
     }
 });
 
+router.delete('/student/courses/:id', Verify, async (req, res) => {
+    const studentId = Number(req.userId);
+    const courseId = Number(req.params.id);
+
+    try {
+        const result = await pool.query(
+            'DELETE FROM student_courses WHERE student_id = $1 AND courseid = $2',
+            [studentId, courseId]
+        );
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({ message: "You are not enrolled in this course" });
+        }
+
+        res.json({ message: "Unenrolled successfully" });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "failed to unenroll from course" });
+    }
+});
+
 module.exports = router;

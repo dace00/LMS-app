@@ -256,6 +256,7 @@ router.post("/student/courses/files/:fileId", Verify, async (req, res) => {
 })
 
 router.get('/teacher/ungraded', Verify, async (req, res) => {
+    res.set('Cache-Control', 'no-store')
     try {
         const teacherId = req.userId;
         const result = await pool.query(`
@@ -273,9 +274,8 @@ router.get('/teacher/ungraded', Verify, async (req, res) => {
                      JOIN tasks ON submissions.task_id = tasks.id
                      JOIN courses ON tasks.course_id = courses.id
                      JOIN users ON submissions.student_id = users.id
-            WHERE courses.instructor = $1
-              AND submissions.grade IS null;
-        `, [teacherId]);
+            WHERE submissions.grade IS null;
+        `);
         res.json(result.rows);
     } catch (err) {
         console.error(err.message);
@@ -289,6 +289,26 @@ router.use((err, req, res, next) => {
     }
     console.error(err.message);
     res.status(500).json({ error: "An unexpected server error occurred" });
+});
+
+router.delete('/submissions/:id/grade', Verify, async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const result = await pool.query(
+            'UPDATE submissions SET grade = NULL WHERE id = $1',
+            [id]
+        );
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({ error: 'Submission not found' });
+        }
+
+        res.json({ message: 'Grade deleted successfully' });
+    } catch (err) {
+        console.error('Error deleting grade:', err);
+        res.status(500).json({ error: 'Failed to delete grade' });
+    }
 });
 
 module.exports = router;

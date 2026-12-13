@@ -509,7 +509,7 @@ function ModifyCourse() {
                         />
                     </div>
                     <div>
-                        <label className="block text-xs uppercase tracking-wider text-gray-400 font-semibold mb-1">Task File</label>
+                        <label className="block text-xs uppercase tracking-wider text-gray-400 font-semibold mb-1">Helpful files for task</label>
                         <input
                             type="file"
                             accept=".pdf"

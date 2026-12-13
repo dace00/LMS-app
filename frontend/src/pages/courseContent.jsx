@@ -57,8 +57,12 @@ function CourseContent() {
                             {sections.map((section) => (
                             <div
                                 key={section.id}
-                                className="bg-zinc-900/60 border border-gray-800 rounded-xl p-5 shadow-md transition-all [&:nth-child(odd):last-child]:col-span-2  [&:nth-child(odd):last-child]:w-1/2 [&:nth-child(odd):last-child]:justify-self-center hover:border-gray-700"
-                            >
+                                className="bg-zinc-900/60 border border-gray-800 rounded-xl py-5 px-10 shadow-md transition-all hover:border-gray-700
+                                            only:col-span-2
+                                            [&:nth-child(odd):last-child:not(:first-child)]:col-span-2
+                                            [&:nth-child(odd):last-child:not(:first-child)]:w-1/2
+                                            [&:nth-child(odd):last-child:not(:first-child)]:justify-self-center"
+                                                                    >
                                 <h3 className="text-lg text-[#d4d4d8] font-medium text-white transition-colors block mb-2">{section.title}</h3>
 
                                 {section.files.length === 0 ? (

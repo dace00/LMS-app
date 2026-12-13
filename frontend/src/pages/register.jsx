@@ -140,14 +140,14 @@ function Register() {
                     </div>
                     <div className="flex items-center justify-center">
                         {forms.role === "teacher" && (
-                            <div className="relative w-57">
+                            <div className="relative w-69">
                                 <input
                                     type={showTeacherPass ? "text" : "password"}
                                     name="teacher_pass"
                                     placeholder="Enter passcode for teachers"
                                     onChange={handleChange}
                                     required
-                                    className="text-gray-300 pl-3 pr-14 text-center transition-colors bg-gray-950/50
+                                    className="text-gray-300 pl-3 pr-14 text-left transition-colors bg-gray-950/50
                     border-gray-800/60 hover:border-emerald-500/30 border w-full h-7
                      focus:border-2 focus:outline-none focus:border-emerald-500/30
                       rounded-xl"
